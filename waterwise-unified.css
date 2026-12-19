@@ -1,0 +1,79 @@
+/* WaterWise unified visual shell — keeps existing functional page content */
+body.ww-unified-page {margin:0!important;display:block!important;min-height:100vh;direction:rtl;font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(145deg,#f5fafc 0%,#d9ebf2 52%,#b7d4e6 100%);color:#0D2B45}
+body.ww-unified-page > .topbar{height:88px!important;position:sticky!important;top:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:0 35px!important;max-width:none!important;margin:0!important;width:100%!important;border-radius:0 0 30px 30px!important;background:rgba(250,253,255,.9)!important;z-index:20!important;box-shadow:0 8px 25px rgba(13,43,69,.06)!important}
+body.ww-unified-page > .topbar .brand{display:flex!important;align-items:center;gap:12px}
+body.ww-unified-page > .topbar .topnav{display:flex;align-items:center;gap:12px}
+body.ww-unified-page > .topbar .topnav a{padding:11px 18px!important;border-radius:35px!important;color:#0D2B45!important;font-weight:800}
+body.ww-unified-page > .topbar .topnav a.active,body.ww-unified-page > .topbar .topnav a:hover{background:#c6e3ed!important}
+body.ww-unified-page > .sidebar{position:fixed!important;right:18px!important;left:auto!important;top:107px!important;bottom:20px!important;width:215px!important;height:auto!important;max-width:none!important;overflow-y:auto!important;background:rgba(255,255,255,.88)!important;box-shadow:0 15px 35px rgba(13,43,69,.12)!important;z-index:15!important;border:1px solid #fff!important;border-radius:35px!important;padding:24px 14px!important;margin:0!important;display:block!important}
+body.ww-unified-page > .sidebar .side-nav{display:flex!important;flex-direction:column!important;gap:8px!important}
+body.ww-unified-page > .sidebar .side-nav a{display:flex!important;align-items:center!important;gap:15px!important;padding:12px 14px!important;color:#0D2B45!important;font-size:13px!important;font-weight:800!important;border:0!important;border-radius:18px!important;text-align:right!important;background:transparent!important}
+body.ww-unified-page > .sidebar .side-nav a.active{background:linear-gradient(120deg,#1E5A6E,#0D2B45)!important;color:white!important}
+body.ww-unified-page > .sidebar .side-nav a:hover:not(.active){background:#e0eff2!important}
+body.ww-unified-page > .main-content{margin:0 250px 0 0!important;padding:26px 24px 18px!important;max-width:none!important;width:auto!important;min-height:auto!important;display:block!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.ww-unified-page .ww-shared-hero{position:relative!important;display:flex!important;align-items:flex-start!important;overflow:hidden!important;isolation:isolate!important;min-height:310px!important;margin:0 0 24px!important;border-radius:38px!important;border:1px solid white!important;background:linear-gradient(115deg,#e5f4f8,#f7fbfc 55%,#d1e9f0)!important;box-shadow:0 15px 35px rgba(13,43,69,.12)!important;padding:0!important}
+body.ww-unified-page .ww-shared-hero .hero-copy{position:relative!important;z-index:3!important;max-width:750px!important;padding:40px 45px 112px!important;text-align:right!important}
+body.ww-unified-page .ww-shared-hero h1{font-size:clamp(29px,3.2vw,46px)!important;font-weight:900!important;line-height:1.5!important;color:#0D2B45!important;margin:10px 0!important}
+body.ww-unified-page .ww-shared-hero p{font-size:14px!important;line-height:2!important;color:#43687d!important;max-width:550px!important}
+body.ww-unified-page .ww-shared-hero .wave-layers{height:130px!important}
+body.ww-unified-page .ww-shared-hero svg{width:23px;height:23px}
+body.ww-unified-page .ww-shared-hero .decor-leaf{width:220px;height:220px}
+body.ww-unified-page .main-content > section:not(.ww-shared-hero){max-width:1200px;margin-left:auto;margin-right:auto}
+body.ww-unified-page .main-content .calculator-card,body.ww-unified-page .main-content .auth-card,body.ww-unified-page .main-content .results-card,body.ww-unified-page .main-content .profile-card,body.ww-unified-page .main-content .dashboard-card{border-radius:28px;background:rgba(255,255,255,.92);box-shadow:0 14px 35px rgba(13,43,69,.09)}
+body.ww-unified-page a:focus-visible,body.ww-unified-page button:focus-visible{outline:3px solid #6BA7A0;outline-offset:3px}
+body.ww-unified-page .svg-sprite{position:absolute!important;width:0!important;height:0!important;overflow:hidden!important}
+body.ww-unified-page > .topbar svg,body.ww-unified-page > .sidebar svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;flex-shrink:0!important}
+body.ww-unified-page > .sidebar .brand-mark>svg:first-child,body.ww-unified-page > .topbar .brand-mark>svg:first-child{width:38px!important;height:38px!important;fill:rgba(30,90,110,.12)!important}
+body.ww-unified-page > .sidebar .brand-mark .brand-leaf,body.ww-unified-page > .topbar .brand-mark .brand-leaf{fill:#9bcba0!important}
+@media(max-width:1200px){body.ww-unified-page > .topbar .topnav{gap:2px!important}body.ww-unified-page > .topbar .topnav a{padding:10px!important}}
+@media(max-width:900px){body.ww-unified-page > .topbar{height:76px!important;padding:0 18px!important}body.ww-unified-page > .topbar .topnav{display:none!important}body.ww-unified-page > .topbar .menu-toggle{display:block!important}body.ww-unified-page > .sidebar{right:-260px!important;top:86px!important;width:235px!important;transition:right .3s!important}body.ww-unified-page > .sidebar.open{right:12px!important}body.ww-unified-page > .main-content{margin-right:0!important;padding:18px 14px!important}body.ww-unified-page .mobile-overlay.show{display:block!important;position:fixed!important;inset:76px 0 0!important;background:rgba(13,43,69,.25)!important;z-index:14!important}}
+@media(max-width:620px){body.ww-unified-page .ww-shared-hero .hero-copy{padding:34px 26px 110px!important}body.ww-unified-page .ww-shared-hero h1{font-size:29px!important}}
+@media(prefers-reduced-motion:reduce){body.ww-unified-page .ww-shared-hero .wave{animation:none!important}}
+/* تنبيه ارتفاع استهلاك المياه */
+
+.water-usage-alert {
+    background: #fff3ee;
+    border: 1px solid #efc6ba;
+    border-right: 5px solid #d97757;
+    border-radius: 18px;
+
+    padding: 18px 24px;
+    margin: 24px auto;
+
+    max-width: 700px;
+    text-align: right;
+
+    color: #9a4534;
+    animation: alertAppear 0.5s ease;
+}
+
+.water-usage-alert strong {
+    font-size: 19px;
+}
+
+.water-usage-alert p {
+    margin: 8px 0 0;
+    font-size: 16px;
+}
+
+.water-usage-alert[hidden] {
+    display: none !important;
+}
+
+@keyframes alertAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .water-usage-alert {
+        animation: none;
+    }
+}

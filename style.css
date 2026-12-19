@@ -1,0 +1,3661 @@
+/* ==================================
+   WaterWise - التصميم الأساسي
+   ================================== */
+
+:root {
+    --primary: #247DA5;
+    --primary-dark: #145879;
+    --primary-light: #DDF1F7;
+    --cream: #FFF9ED;
+    --white: #FFFFFF;
+    --text: #263F4B;
+    --muted: #647985;
+}
+
+/* إعدادات الصفحة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 245px;
+    height: 100vh;
+    background: linear-gradient(180deg, #247DA5, #145879);
+    color: var(--white);
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    margin-right: 245px;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* الشريط العلوي */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 25px;
+    margin-bottom: 28px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(20, 88, 121, 0.08);
+}
+
+.topbar h1 {
+    font-size: 22px;
+    color: var(--primary-dark);
+}
+
+.topbar a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* واجهة الصفحة الرئيسية */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    min-height: 350px;
+    padding: 45px;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFFDF7);
+    box-shadow: 0 8px 25px rgba(20, 88, 121, 0.08);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h2 {
+    font-size: 34px;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    max-width: 520px;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* الأزرار */
+.primary-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+/* بطاقات المميزات */
+.features {
+    margin-top: 45px;
+}
+
+.features > h2 {
+    margin-bottom: 22px;
+    color: var(--primary-dark);
+    font-size: 25px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 28px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(20, 88, 121, 0.07);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    margin-bottom: 16px;
+}
+
+.feature-card a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* تذييل الصفحة */
+footer {
+    margin-top: 45px;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* دعم شاشات الجوال */
+@media (max-width: 900px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-right: 0;
+        padding: 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .hero-text h2 {
+        font-size: 27px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero-text h2 {
+        font-size: 24px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة تسجيل الدخول
+   ================================== */
+
+/* قسم تسجيل الدخول */
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 30px 15px;
+}
+
+/* بطاقة تسجيل الدخول */
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(20, 88, 121, 0.10);
+}
+
+/* عنوان البطاقة */
+.auth-card h2 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* الوصف */
+.auth-card > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* حقول النموذج */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* مربعات الإدخال */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D5E5EB;
+    border-radius: 12px;
+    background: #FAFDFE;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* عند الضغط على الحقل */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 125, 165, 0.12);
+}
+
+/* زر تسجيل الدخول */
+.auth-card .primary-btn {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* رابط إنشاء الحساب */
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* تصميم الجوال */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-card h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة الملف الشخصي
+   ================================== */
+
+/* قسم الملف الشخصي */
+.profile-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* البطاقة الرئيسية */
+.profile-card {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(20, 88, 121, 0.08);
+}
+
+/* رأس الملف الشخصي */
+.profile-header {
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 20px;
+}
+
+/* صورة المستخدم */
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border-radius: 50%;
+    font-size: 42px;
+    box-shadow: 0 4px 15px rgba(20, 88, 121, 0.10);
+}
+
+.profile-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.profile-header p {
+    color: var(--muted);
+}
+
+/* معلومات الحساب */
+.profile-info {
+    margin-bottom: 35px;
+}
+
+.profile-info h3,
+.profile-stats h3 {
+    font-size: 21px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+/* صفوف معلومات المستخدم */
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    background: #F7FBFC;
+    border: 1px solid #E5F0F3;
+    border-radius: 12px;
+}
+
+.info-item strong {
+    color: var(--primary-dark);
+}
+
+.info-item span {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* ملخص الاستهلاك */
+.profile-stats {
+    margin-bottom: 30px;
+}
+
+/* شبكة بطاقات الإحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* بطاقة الإحصائية */
+.stat-card {
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(145deg, #E8F5F9, #FFFFFF);
+    border: 1px solid #DDECF1;
+    border-radius: 18px;
+}
+
+.stat-card h4 {
+    font-size: 16px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* أزرار الملف الشخصي */
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* تنسيق الجوال */
+@media (max-width: 768px) {
+    .profile-card {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-header h2 {
+        font-size: 22px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة من نحن
+   ================================== */
+
+/* القسم الرئيسي */
+.about-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* بطاقات من نحن */
+.about-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 6px 24px rgba(20, 88, 121, 0.08);
+    border: 1px solid #E5F0F3;
+    transition: 0.3s;
+}
+
+/* حركة بسيطة للبطاقات */
+.about-card:hover {
+    transform: translateY(-4px);
+}
+
+/* عناوين البطاقات */
+.about-card h2 {
+    color: var(--primary-dark);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* النصوص */
+.about-card p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+/* قائمة الأهداف */
+.about-list {
+    padding-right: 22px;
+    color: var(--text);
+}
+
+.about-list li {
+    margin-bottom: 10px;
+    line-height: 1.9;
+}
+
+/* بطاقة الدعوة للانضمام */
+.about-cta {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    padding: 40px;
+}
+
+.about-cta h2 {
+    font-size: 27px;
+}
+
+.about-cta p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+/* تصميم الجوال */
+@media (max-width: 768px) {
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 22px;
+    }
+
+    .about-cta {
+        padding: 28px 20px;
+    }
+
+    .about-cta h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة الإشعارات
+   ================================== */
+
+/* القسم الرئيسي للإشعارات */
+.notifications-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* عنوان الإشعارات */
+.notifications-header {
+    margin-bottom: 25px;
+    padding: 25px 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+}
+
+.notifications-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.notifications-header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* قائمة الإشعارات */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* بطاقة الإشعار */
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid #E5F0F3;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(20, 88, 121, 0.07);
+    transition: 0.3s;
+}
+
+/* حركة البطاقة */
+.notification-card:hover {
+    transform: translateY(-3px);
+}
+
+/* الإشعار غير المقروء */
+.notification-card.unread {
+    background: #EDF8FC;
+    border-right: 5px solid var(--primary);
+}
+
+/* أيقونة الإشعار */
+.notification-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: var(--primary-light);
+    border-radius: 15px;
+    font-size: 27px;
+}
+
+/* محتوى الإشعار */
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-content h3 {
+    color: var(--primary-dark);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.notification-content p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
+
+/* تاريخ الإشعار */
+.notification-date {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* زر العودة */
+.notifications-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* تنسيق الجوال */
+@media (max-width: 600px) {
+    .notifications-header {
+        padding: 20px;
+    }
+
+    .notifications-header h2 {
+        font-size: 22px;
+    }
+
+    .notification-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .notification-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .notification-content h3 {
+        font-size: 16px;
+    }
+}
+/* ==================================
+   WaterWise - الرسم البياني
+   ================================== */
+
+/* بطاقة الرسم البياني */
+.water-chart {
+    margin-top: 30px;
+    padding: 25px;
+    background: #F7FBFC;
+    border: 1px solid #DDECF1;
+    border-radius: 20px;
+}
+
+.water-chart h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.water-chart > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* منطقة الأعمدة */
+.chart-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 270px;
+    padding: 20px 10px;
+    border-bottom: 2px solid #D5E5EB;
+}
+
+/* كل عمود مع بياناته */
+.chart-item {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* قيمة الاستهلاك */
+.chart-value {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+/* العمود الأزرق */
+.chart-bar {
+    width: 55px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #58B7D5, #247DA5);
+    border-radius: 10px 10px 0 0;
+    transition: height 0.5s ease;
+}
+
+/* اسم النشاط */
+.chart-label {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+/* تنسيق الجوال */
+@media (max-width: 600px) {
+    .water-chart {
+        padding: 15px;
+    }
+
+    .chart-container {
+        gap: 8px;
+        padding: 15px 5px;
+    }
+
+    .chart-label,
+    .chart-value {
+        font-size: 11px;
+    }
+
+    .chart-bar {
+        width: 30px;
+    }
+}
+/* ==================================
+   WaterWise - لوحة التحكم
+   ================================== */
+
+.dashboard-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* بطاقة الترحيب */
+.dashboard-welcome {
+    padding: 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.dashboard-welcome h2 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+/* بطاقات الإحصائيات */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    padding: 28px 18px;
+    background: var(--white);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.dashboard-card h3 {
+    color: var(--primary-dark);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.dashboard-number {
+    color: var(--primary);
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.dashboard-card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* رسالة عدم وجود نتائج */
+.dashboard-message {
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.dashboard-message h3 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.dashboard-message p {
+    margin-bottom: 20px;
+}
+
+/* الروابط السريعة */
+.dashboard-actions {
+    padding: 30px;
+    background: var(--white);
+    border-radius: 20px;
+}
+
+.dashboard-actions h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* التوافق مع الجوال */
+@media (max-width: 1000px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+        padding: 22px;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-actions {
+        padding: 20px;
+    }
+}
+
+/* ==================================
+   WaterWise - سجل الاستهلاك
+   ================================== */
+
+/* القسم الرئيسي */
+.history-section {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* بطاقة ملخص الاستهلاك */
+.history-summary {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.history-summary h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+/* إحصائيات الاستهلاك */
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.history-stat {
+    padding: 25px;
+    background: var(--white);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.history-stat h3 {
+    color: var(--primary-dark);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.history-stat p {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* بطاقة سجل النتائج */
+.history-card {
+    padding: 30px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.history-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 22px;
+}
+
+/* جعل الجدول مناسبًا للشاشات الصغيرة */
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* جدول النتائج */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.history-table th {
+    padding: 15px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 15px;
+    border-bottom: 1px solid #E5F0F3;
+    color: var(--text);
+}
+
+.history-table tbody tr:hover {
+    background: #F1F9FC;
+}
+
+/* رسالة عدم وجود نتائج */
+.history-empty {
+    padding: 30px;
+    text-align: center;
+    background: #F7FBFC;
+    border-radius: 15px;
+}
+
+.history-empty p {
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+/* تصميم الجوال */
+@media (max-width: 600px) {
+    .history-summary,
+    .history-card {
+        padding: 20px;
+    }
+
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .history-table {
+        min-width: 600px;
+    }
+}
+
+/* ==================================
+   WaterWise - منافسة مدن القصيم
+   ================================== */
+
+/* القسم الرئيسي */
+.cities-section {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* مقدمة المنافسة */
+.cities-header {
+    padding: 35px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.cities-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.cities-header p {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+/* بطاقة ترتيب المدن */
+.cities-card {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.cities-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 22px;
+}
+
+/* جدول ترتيب المدن */
+.cities-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cities-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.cities-table th {
+    padding: 16px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.cities-table td {
+    padding: 16px;
+    border-bottom: 1px solid #E5F0F3;
+}
+
+.cities-table tbody tr:hover {
+    background: #F1F9FC;
+}
+
+/* تمييز المدينة الأولى */
+.cities-table tbody tr:first-child {
+    background: #FFF8E5;
+    font-weight: bold;
+}
+
+/* رسالة عدم وجود مدن مؤهلة */
+.cities-empty {
+    padding: 35px;
+    text-align: center;
+    background: #F7FBFC;
+    border-radius: 18px;
+}
+
+.cities-empty h3 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.cities-empty p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.cities-empty .primary-btn {
+    margin-top: 12px;
+}
+
+/* شرح آلية المنافسة */
+.cities-info {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid #E5F0F3;
+    border-radius: 22px;
+}
+
+.cities-info h2 {
+    color: var(--primary-dark);
+    margin-bottom: 18px;
+}
+
+.cities-info p {
+    margin-bottom: 12px;
+    line-height: 2;
+}
+
+/* تصميم الجوال */
+@media (max-width: 600px) {
+    .cities-header,
+    .cities-card,
+    .cities-info {
+        padding: 20px;
+    }
+
+    .cities-header h2 {
+        font-size: 22px;
+    }
+
+    .cities-table {
+        min-width: 600px;
+    }
+}
+
+/* ==================================
+   WaterWise - بلاغات هدر المياه
+   ================================== */
+
+/* القسم الرئيسي */
+.reports-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* مقدمة صفحة البلاغات */
+.reports-header {
+    padding: 35px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.reports-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.reports-header p {
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.9;
+}
+
+/* بطاقات البلاغات */
+.reports-card {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.reports-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 22px;
+}
+
+/* تنسيق وصف البلاغ */
+.reports-card textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D5E5EB;
+    border-radius: 12px;
+    background: #FAFDFE;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+}
+
+.reports-card textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 125, 165, 0.12);
+}
+
+/* رسالة نجاح البلاغ */
+.report-success {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #E5F7EB;
+    color: #21653A;
+    border-radius: 12px;
+}
+
+/* رسالة الخطأ */
+.report-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #FDECEC;
+    color: #A12626;
+    border-radius: 12px;
+}
+
+/* قائمة البلاغات السابقة */
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* بطاقة البلاغ الواحد */
+.report-item {
+    padding: 22px;
+    background: #F7FBFC;
+    border: 1px solid #E5F0F3;
+    border-right: 4px solid var(--primary);
+    border-radius: 15px;
+}
+
+.report-item h3 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.report-item p {
+    margin-bottom: 10px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.report-item strong {
+    color: var(--primary-dark);
+}
+
+/* دعم شاشات الجوال */
+@media (max-width: 600px) {
+    .reports-header,
+    .reports-card {
+        padding: 20px;
+    }
+
+    .reports-header h2 {
+        font-size: 22px;
+    }
+
+    .report-item {
+        padding: 16px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==================================
+   WaterWise - التصميم الأساسي
+   ================================== */
+
+:root {
+    --primary: #247DA5;
+    --primary-dark: #145879;
+    --primary-light: #DDF1F7;
+    --cream: #FFF9ED;
+    --white: #FFFFFF;
+    --text: #263F4B;
+    --muted: #647985;
+}
+
+/* إعدادات الصفحة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 245px;
+    height: 100vh;
+    background: linear-gradient(180deg, #247DA5, #145879);
+    color: var(--white);
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    margin-right: 245px;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* الشريط العلوي */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 25px;
+    margin-bottom: 28px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(20, 88, 121, 0.08);
+}
+
+.topbar h1 {
+    font-size: 22px;
+    color: var(--primary-dark);
+}
+
+.topbar a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* واجهة الصفحة الرئيسية */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    min-height: 350px;
+    padding: 45px;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFFDF7);
+    box-shadow: 0 8px 25px rgba(20, 88, 121, 0.08);
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h2 {
+    font-size: 34px;
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    max-width: 520px;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* الأزرار */
+.primary-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: bold;
+}
+
+/* بطاقات المميزات */
+.features {
+    margin-top: 45px;
+}
+
+.features > h2 {
+    margin-bottom: 22px;
+    color: var(--primary-dark);
+    font-size: 25px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 28px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(20, 88, 121, 0.07);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    margin-bottom: 16px;
+}
+
+.feature-card a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* تذييل الصفحة */
+footer {
+    margin-top: 45px;
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* دعم شاشات الجوال */
+@media (max-width: 900px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-right: 0;
+        padding: 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .hero-text h2 {
+        font-size: 27px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero-text h2 {
+        font-size: 24px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة تسجيل الدخول
+   ================================== */
+
+/* قسم تسجيل الدخول */
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 30px 15px;
+}
+
+/* بطاقة تسجيل الدخول */
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(20, 88, 121, 0.10);
+}
+
+/* عنوان البطاقة */
+.auth-card h2 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* الوصف */
+.auth-card > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* حقول النموذج */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* مربعات الإدخال */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D5E5EB;
+    border-radius: 12px;
+    background: #FAFDFE;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* عند الضغط على الحقل */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 125, 165, 0.12);
+}
+
+/* زر تسجيل الدخول */
+.auth-card .primary-btn {
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* رابط إنشاء الحساب */
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* تصميم الجوال */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-card h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة الملف الشخصي
+   ================================== */
+
+/* قسم الملف الشخصي */
+.profile-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* البطاقة الرئيسية */
+.profile-card {
+    background: var(--white);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(20, 88, 121, 0.08);
+}
+
+/* رأس الملف الشخصي */
+.profile-header {
+    text-align: center;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 20px;
+}
+
+/* صورة المستخدم */
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--white);
+    border-radius: 50%;
+    font-size: 42px;
+    box-shadow: 0 4px 15px rgba(20, 88, 121, 0.10);
+}
+
+.profile-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.profile-header p {
+    color: var(--muted);
+}
+
+/* معلومات الحساب */
+.profile-info {
+    margin-bottom: 35px;
+}
+
+.profile-info h3,
+.profile-stats h3 {
+    font-size: 21px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+/* صفوف معلومات المستخدم */
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    background: #F7FBFC;
+    border: 1px solid #E5F0F3;
+    border-radius: 12px;
+}
+
+.info-item strong {
+    color: var(--primary-dark);
+}
+
+.info-item span {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* ملخص الاستهلاك */
+.profile-stats {
+    margin-bottom: 30px;
+}
+
+/* شبكة بطاقات الإحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* بطاقة الإحصائية */
+.stat-card {
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(145deg, #E8F5F9, #FFFFFF);
+    border: 1px solid #DDECF1;
+    border-radius: 18px;
+}
+
+.stat-card h4 {
+    font-size: 16px;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* أزرار الملف الشخصي */
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* تنسيق الجوال */
+@media (max-width: 768px) {
+    .profile-card {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-header h2 {
+        font-size: 22px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة من نحن
+   ================================== */
+
+/* القسم الرئيسي */
+.about-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* بطاقات من نحن */
+.about-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 6px 24px rgba(20, 88, 121, 0.08);
+    border: 1px solid #E5F0F3;
+    transition: 0.3s;
+}
+
+/* حركة بسيطة للبطاقات */
+.about-card:hover {
+    transform: translateY(-4px);
+}
+
+/* عناوين البطاقات */
+.about-card h2 {
+    color: var(--primary-dark);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* النصوص */
+.about-card p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+/* قائمة الأهداف */
+.about-list {
+    padding-right: 22px;
+    color: var(--text);
+}
+
+.about-list li {
+    margin-bottom: 10px;
+    line-height: 1.9;
+}
+
+/* بطاقة الدعوة للانضمام */
+.about-cta {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    padding: 40px;
+}
+
+.about-cta h2 {
+    font-size: 27px;
+}
+
+.about-cta p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+/* تصميم الجوال */
+@media (max-width: 768px) {
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 22px;
+    }
+
+    .about-cta {
+        padding: 28px 20px;
+    }
+
+    .about-cta h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==================================
+   WaterWise - صفحة الإشعارات
+   ================================== */
+
+/* القسم الرئيسي للإشعارات */
+.notifications-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* عنوان الإشعارات */
+.notifications-header {
+    margin-bottom: 25px;
+    padding: 25px 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+}
+
+.notifications-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.notifications-header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* قائمة الإشعارات */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* بطاقة الإشعار */
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid #E5F0F3;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(20, 88, 121, 0.07);
+    transition: 0.3s;
+}
+
+/* حركة البطاقة */
+.notification-card:hover {
+    transform: translateY(-3px);
+}
+
+/* الإشعار غير المقروء */
+.notification-card.unread {
+    background: #EDF8FC;
+    border-right: 5px solid var(--primary);
+}
+
+/* أيقونة الإشعار */
+.notification-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: var(--primary-light);
+    border-radius: 15px;
+    font-size: 27px;
+}
+
+/* محتوى الإشعار */
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-content h3 {
+    color: var(--primary-dark);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.notification-content p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
+
+/* تاريخ الإشعار */
+.notification-date {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* زر العودة */
+.notifications-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* تنسيق الجوال */
+@media (max-width: 600px) {
+    .notifications-header {
+        padding: 20px;
+    }
+
+    .notifications-header h2 {
+        font-size: 22px;
+    }
+
+    .notification-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .notification-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .notification-content h3 {
+        font-size: 16px;
+    }
+}
+/* ==================================
+   WaterWise - الرسم البياني
+   ================================== */
+
+/* بطاقة الرسم البياني */
+.water-chart {
+    margin-top: 30px;
+    padding: 25px;
+    background: #F7FBFC;
+    border: 1px solid #DDECF1;
+    border-radius: 20px;
+}
+
+.water-chart h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.water-chart > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* منطقة الأعمدة */
+.chart-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 15px;
+    min-height: 270px;
+    padding: 20px 10px;
+    border-bottom: 2px solid #D5E5EB;
+}
+
+/* كل عمود مع بياناته */
+.chart-item {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* قيمة الاستهلاك */
+.chart-value {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+/* العمود الأزرق */
+.chart-bar {
+    width: 55px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #58B7D5, #247DA5);
+    border-radius: 10px 10px 0 0;
+    transition: height 0.5s ease;
+}
+
+/* اسم النشاط */
+.chart-label {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+/* تنسيق الجوال */
+@media (max-width: 600px) {
+    .water-chart {
+        padding: 15px;
+    }
+
+    .chart-container {
+        gap: 8px;
+        padding: 15px 5px;
+    }
+
+    .chart-label,
+    .chart-value {
+        font-size: 11px;
+    }
+
+    .chart-bar {
+        width: 30px;
+    }
+}
+/* ==================================
+   WaterWise - لوحة التحكم
+   ================================== */
+
+.dashboard-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* بطاقة الترحيب */
+.dashboard-welcome {
+    padding: 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.dashboard-welcome h2 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+/* بطاقات الإحصائيات */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    padding: 28px 18px;
+    background: var(--white);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.dashboard-card h3 {
+    color: var(--primary-dark);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.dashboard-number {
+    color: var(--primary);
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.dashboard-card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* رسالة عدم وجود نتائج */
+.dashboard-message {
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.dashboard-message h3 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+.dashboard-message p {
+    margin-bottom: 20px;
+}
+
+/* الروابط السريعة */
+.dashboard-actions {
+    padding: 30px;
+    background: var(--white);
+    border-radius: 20px;
+}
+
+.dashboard-actions h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* التوافق مع الجوال */
+@media (max-width: 1000px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+        padding: 22px;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-actions {
+        padding: 20px;
+    }
+}
+
+/* ==================================
+   WaterWise - سجل الاستهلاك
+   ================================== */
+
+/* القسم الرئيسي */
+.history-section {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* بطاقة ملخص الاستهلاك */
+.history-summary {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.history-summary h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+/* إحصائيات الاستهلاك */
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.history-stat {
+    padding: 25px;
+    background: var(--white);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.history-stat h3 {
+    color: var(--primary-dark);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.history-stat p {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* بطاقة سجل النتائج */
+.history-card {
+    padding: 30px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.history-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 22px;
+}
+
+/* جعل الجدول مناسبًا للشاشات الصغيرة */
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* جدول النتائج */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.history-table th {
+    padding: 15px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 15px;
+    border-bottom: 1px solid #E5F0F3;
+    color: var(--text);
+}
+
+.history-table tbody tr:hover {
+    background: #F1F9FC;
+}
+
+/* رسالة عدم وجود نتائج */
+.history-empty {
+    padding: 30px;
+    text-align: center;
+    background: #F7FBFC;
+    border-radius: 15px;
+}
+
+.history-empty p {
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+/* تصميم الجوال */
+@media (max-width: 600px) {
+    .history-summary,
+    .history-card {
+        padding: 20px;
+    }
+
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .history-table {
+        min-width: 600px;
+    }
+}
+
+/* ==================================
+   WaterWise - منافسة مدن القصيم
+   ================================== */
+
+/* القسم الرئيسي */
+.cities-section {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* مقدمة المنافسة */
+.cities-header {
+    padding: 35px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.cities-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.cities-header p {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+/* بطاقة ترتيب المدن */
+.cities-card {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.cities-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 22px;
+}
+
+/* جدول ترتيب المدن */
+.cities-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cities-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.cities-table th {
+    padding: 16px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.cities-table td {
+    padding: 16px;
+    border-bottom: 1px solid #E5F0F3;
+}
+
+.cities-table tbody tr:hover {
+    background: #F1F9FC;
+}
+
+/* تمييز المدينة الأولى */
+.cities-table tbody tr:first-child {
+    background: #FFF8E5;
+    font-weight: bold;
+}
+
+/* رسالة عدم وجود مدن مؤهلة */
+.cities-empty {
+    padding: 35px;
+    text-align: center;
+    background: #F7FBFC;
+    border-radius: 18px;
+}
+
+.cities-empty h3 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.cities-empty p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.cities-empty .primary-btn {
+    margin-top: 12px;
+}
+
+/* شرح آلية المنافسة */
+.cities-info {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid #E5F0F3;
+    border-radius: 22px;
+}
+
+.cities-info h2 {
+    color: var(--primary-dark);
+    margin-bottom: 18px;
+}
+
+.cities-info p {
+    margin-bottom: 12px;
+    line-height: 2;
+}
+
+/* تصميم الجوال */
+@media (max-width: 600px) {
+    .cities-header,
+    .cities-card,
+    .cities-info {
+        padding: 20px;
+    }
+
+    .cities-header h2 {
+        font-size: 22px;
+    }
+
+    .cities-table {
+        min-width: 600px;
+    }
+}
+
+/* ==================================
+   WaterWise - بلاغات هدر المياه
+   ================================== */
+
+/* القسم الرئيسي */
+.reports-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* مقدمة صفحة البلاغات */
+.reports-header {
+    padding: 35px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #E4F4F8, #FFF9ED);
+    border-radius: 22px;
+}
+
+.reports-header h2 {
+    color: var(--primary-dark);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.reports-header p {
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.9;
+}
+
+/* بطاقات البلاغات */
+.reports-card {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(20, 88, 121, 0.08);
+}
+
+.reports-card h2 {
+    color: var(--primary-dark);
+    margin-bottom: 22px;
+}
+
+/* تنسيق وصف البلاغ */
+.reports-card textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D5E5EB;
+    border-radius: 12px;
+    background: #FAFDFE;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+}
+
+.reports-card textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 125, 165, 0.12);
+}
+
+/* رسالة نجاح البلاغ */
+.report-success {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #E5F7EB;
+    color: #21653A;
+    border-radius: 12px;
+}
+
+/* رسالة الخطأ */
+.report-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #FDECEC;
+    color: #A12626;
+    border-radius: 12px;
+}
+
+/* قائمة البلاغات السابقة */
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* بطاقة البلاغ الواحد */
+.report-item {
+    padding: 22px;
+    background: #F7FBFC;
+    border: 1px solid #E5F0F3;
+    border-right: 4px solid var(--primary);
+    border-radius: 15px;
+}
+
+.report-item h3 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+}
+
+.report-item p {
+    margin-bottom: 10px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.report-item strong {
+    color: var(--primary-dark);
+}
+
+/* دعم شاشات الجوال */
+@media (max-width: 600px) {
+    .reports-header,
+    .reports-card {
+        padding: 20px;
+    }
+
+    .reports-header h2 {
+        font-size: 22px;
+    }
+
+    .report-item {
+        padding: 16px;
+    }
+}
+/* ==========================================
+   WaterWise — Professional Design Upgrade
+   ========================================== */
+
+:root {
+    --primary: #087f8c;
+    --primary-dark: #075b68;
+    --primary-light: #e0f4f5;
+    --cream: #f7f9f8;
+    --white: #ffffff;
+    --text: #183b47;
+    --muted: #6d8490;
+
+    --shadow: 0 10px 30px rgba(15, 67, 80, 0.08);
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f8f8;
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    background: linear-gradient(
+        180deg,
+        #063f50 0%,
+        #075f70 55%,
+        #087e89 100%
+    );
+
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar .logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin-bottom: 35px;
+}
+
+.sidebar nav a {
+    color: #e5f5f7;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin: 5px 10px;
+    transition: 0.25s ease;
+    text-decoration: none;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(-3px);
+    color: #ffffff;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    background: #f5f8f8;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+/* الشريط العلوي */
+.topbar {
+    background: #ffffff;
+    padding: 20px 26px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+}
+
+/* العناوين */
+h1, h2, h3, h4 {
+    color: var(--text);
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+/* البطاقات العامة */
+.profile-card,
+.stat-card,
+.dashboard-card,
+.challenge-card,
+.notification-card,
+.report-card,
+.info-card,
+.tips-card,
+.result-card {
+    background: #ffffff;
+    border: 1px solid #e7eff0;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+.profile-card:hover,
+.stat-card:hover,
+.dashboard-card:hover,
+.challenge-card:hover,
+.notification-card:hover,
+.report-card:hover,
+.info-card:hover,
+.tips-card:hover,
+.result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(15, 67, 80, 0.12);
+}
+
+/* الأزرار */
+.primary-btn,
+button.primary-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #087f8c, #075b68);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 24px;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(8, 127, 140, 0.18);
+    transition: 0.25s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.primary-btn:hover,
+button.primary-btn:hover {
+    background: linear-gradient(135deg, #096b77, #043f4a);
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+.secondary-btn {
+    border: 1px solid #b7dfe3;
+    background: #e8f6f7;
+    color: #075b68;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.secondary-btn:hover {
+    background: #d5eff1;
+}
+
+/* حقول الإدخال */
+input,
+select,
+textarea {
+    border: 1px solid #d8e6e9;
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--text);
+    padding: 12px 15px;
+    transition: 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.12);
+}
+
+/* الجداول */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #075f70;
+    color: #ffffff;
+    padding: 15px;
+    text-align: right;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e8eff0;
+}
+
+tr:hover td {
+    background: #f1f8f9;
+}
+
+/* بطاقات الإشعارات */
+.notification-card.unread {
+    border-right: 4px solid #087f8c;
+    background: #f7fcfc;
+}
+
+/* بطاقات الإحصائيات */
+.stat-card {
+    text-align: center;
+    padding: 24px;
+}
+
+.stat-card p {
+    color: #087f8c;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* الفوتر */
+footer {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px 10px;
+}
+
+/* تحسين عرض الجوال */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        max-width: 100%;
+    }
+}
+/* ===================================
+   WaterWise - Dashboard Refinements
+   =================================== */
+
+/* تقليل المسافات في القائمة الجانبية */
+.sidebar nav a {
+    padding: 11px 15px;
+    margin: 2px 8px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* تحسين عنوان القائمة */
+.sidebar .logo {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+/* تقليل ارتفاع الشريط العلوي */
+.topbar {
+    padding: 15px 24px;
+    margin-bottom: 22px;
+}
+
+/* تقليل المساحات في المحتوى */
+.main-content {
+    padding: 26px;
+}
+
+/* تحسين بطاقات لوحة التحكم */
+.dashboard-card,
+.stat-card {
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(5, 65, 78, 0.07);
+}
+
+/* تحسين عرض الأرقام */
+.stat-card p {
+    font-size: 32px;
+    font-weight: 800;
+    color: #087f8c;
+}
+
+/* تحسين حركة البطاقات */
+.dashboard-card:hover,
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(5, 65, 78, 0.12);
+}
+
+/* تحسين الجوال */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 14px;
+    }
+}
+/* ==================================
+   WaterWise - Calculator Upgrade
+   ================================== */
+
+/* تنسيق قسم الحاسبة */
+.calculator-section {
+    max-width: 950px;
+    margin: 20px auto 40px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5eef0;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(5, 65, 78, 0.07);
+}
+
+/* عنوان الحاسبة */
+.calculator-section h2 {
+    font-size: 28px;
+    color: #075b68;
+    margin-bottom: 12px;
+}
+
+/* وصف الحاسبة */
+.calculator-section > p {
+    color: #6d8490;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* ترتيب الحقول */
+#waterCalculator {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* كل سؤال مع خانة الإدخال */
+#waterCalculator label {
+    display: block;
+    font-weight: 600;
+    color: #183b47;
+    margin-bottom: 8px;
+}
+
+/* حقول الحاسبة */
+#waterCalculator input {
+    width: 100%;
+    height: 52px;
+    padding: 12px 15px;
+    border: 1px solid #d8e6e9;
+    border-radius: 12px;
+    background: #f8fbfc;
+    font-size: 16px;
+}
+
+/* زر الحساب */
+#waterCalculator button {
+    background: linear-gradient(135deg, #087f8c, #075b68);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#waterCalculator button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(8, 127, 140, 0.2);
+}
+
+/* بطاقة نتيجة الحاسبة */
+#calculatorResult {
+    margin-top: 25px;
+    padding: 22px;
+    background: #e8f6f7;
+    border-radius: 16px;
+    border-right: 4px solid #087f8c;
+}
+
+/* تحسين العرض على الجوال */
+@media (max-width: 768px) {
+    .calculator-section {
+        padding: 20px;
+    }
+
+    #waterCalculator {
+        grid-template-columns: 1fr;
+    }
+}
+/* WaterWise - Calculator Button Fix */
+
+/* جعل زر الحساب في صف مستقل */
+#waterCalculator button {
+    grid-column: 1 / -1;
+    width: 260px;
+    max-width: 100%;
+    justify-self: center;
+    padding: 15px 25px;
+    min-height: 54px;
+}
+
+/* تحسين المسافات بين حقول الحاسبة */
+#waterCalculator {
+    row-gap: 24px;
+    column-gap: 28px;
+}
+
+/* ترتيب الزر على الجوال */
+@media (max-width: 768px) {
+    #waterCalculator button {
+        width: 100%;
+    }
+}
+/* ==================================
+   WaterWise - Results Page Upgrade
+   ================================== */
+
+/* قسم النتائج الرئيسي */
+.results-section {
+    max-width: 1100px;
+    margin: 20px auto 40px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5eef0;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(5, 65, 78, 0.07);
+}
+
+/* عنوان صفحة النتائج */
+.results-section h2 {
+    color: #075b68;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+/* وصف النتائج */
+.results-section > p {
+    color: #6d8490;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* بطاقات النتيجة */
+.result-card,
+.score-card,
+.usage-card,
+.result-summary {
+    background: #f8fbfc;
+    border: 1px solid #e1ecef;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(5, 65, 78, 0.05);
+}
+
+/* إبراز الأرقام */
+.score-card h2,
+.score-card h3,
+.usage-card h2,
+.usage-card h3 {
+    color: #087f8c;
+    font-weight: 800;
+}
+
+/* تفاصيل استهلاك المياه */
+.consumption-details,
+.result-details,
+.usage-details {
+    background: #ffffff;
+    border: 1px solid #e5eef0;
+    border-radius: 18px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+/* الرسم البياني */
+.chart-section,
+.chart-card {
+    background: #f8fbfc;
+    border: 1px solid #dcebed;
+    border-radius: 22px;
+    padding: 28px;
+    margin-top: 25px;
+}
+
+/* الأزرار أسفل النتائج */
+.results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* تحسين الجوال */
+@media (max-width: 768px) {
+    .results-section {
+        padding: 20px;
+    }
+
+    .results-actions {
+        flex-direction: column;
+    }
+
+    .results-actions a {
+        text-align: center;
+    }
+}
+/* =====================================
+   WaterWise - Professional Results UI
+   ===================================== */
+
+/* بطاقة النتائج الرئيسية */
+.results-card {
+    text-align: center;
+}
+
+/* دائرة درجة الترشيد */
+.score-circle {
+    width: 180px;
+    height: 180px;
+    margin: 30px auto 18px;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #087f8c,
+        #075b68
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    box-shadow: 0 12px 30px rgba(8, 127, 140, 0.22);
+}
+
+/* الرقم داخل الدائرة */
+.score-circle #resultScore {
+    color: white;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* من 100 */
+.score-circle span {
+    color: #e5f7f8;
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+/* مستوى الترشيد */
+#resultLevel {
+    text-align: center;
+    color: #075b68;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 18px 0 28px;
+}
+
+/* بطاقة إجمالي الاستهلاك */
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* البطاقات الصغيرة */
+.result-item {
+    background: #f4fafb;
+    border: 1px solid #dcebed;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+}
+
+/* عنوان البطاقة */
+.result-item h4 {
+    color: #52717c;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* قيمة الاستهلاك */
+.result-item p {
+    color: #075b68;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* تفاصيل الاستهلاك */
+.consumption-details {
+    text-align: right;
+    margin-top: 25px;
+}
+
+/* الجوال */
+@media (max-width: 768px) {
+    .score-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .score-circle #resultScore {
+        font-size: 46px;
+    }
+
+    .result-details {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   WaterWise - Professional Tips Page
+   ===================================== */
+
+/* الحاوية الرئيسية */
+.tips-section {
+    max-width: 1100px;
+    margin: 20px auto 45px;
+}
+
+/* عنوان الصفحة */
+.tips-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.tips-header h2 {
+    color: #075b68;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.tips-header p {
+    color: #6d8490;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* بطاقة درجة الترشيد */
+.tips-summary {
+    background: linear-gradient(135deg, #e4f5f6, #ffffff);
+    border: 1px solid #d8edef;
+    border-radius: 22px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(5, 65, 78, 0.06);
+}
+
+.tips-summary h3 {
+    color: #075b68;
+    margin-bottom: 15px;
+}
+
+.tips-summary p {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+#tipsScore {
+    font-size: 48px;
+    font-weight: 800;
+    color: #087f8c;
+}
+
+#tipsLevel {
+    display: block;
+    color: #52717c;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+/* أقسام النصائح */
+.tips-container {
+    background: #ffffff;
+    border: 1px solid #e5eef0;
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(5, 65, 78, 0.06);
+}
+
+.tips-container h2 {
+    color: #075b68;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+/* النصائح المخصصة */
+#personalizedTips {
+    background: #f4fafb;
+    border-right: 4px solid #087f8c;
+    border-radius: 15px;
+    padding: 20px;
+    line-height: 1.9;
+    color: #183b47;
+}
+
+/* شبكة النصائح العامة */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* البطاقة الواحدة */
+.tip-card {
+    background: #f7fbfc;
+    border: 1px solid #dcebed;
+    border-radius: 18px;
+    padding: 25px;
+    transition: 0.25s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(8, 127, 140, 0.1);
+}
+
+/* عنوان النصيحة */
+.tip-card h3 {
+    color: #075b68;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+/* وصف النصيحة */
+.tip-card p {
+    color: #52717c;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* تحسين الجوال */
+@media (max-width: 768px) {
+    .tips-section {
+        margin: 15px auto;
+    }
+
+    .tips-header h2 {
+        font-size: 24px;
+    }
+
+    .tips-summary,
+    .tips-container {
+        padding: 20px;
+    }
+
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   WaterWise - Challenges Page Upgrade
+   ===================================== */
+
+/* القسم الرئيسي */
+.challenges-section {
+    max-width: 1200px;
+    margin: 20px auto 45px;
+}
+
+/* عنوان التحديات */
+.challenges-section > h2 {
+    color: #075b68;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* صندوق النقاط والمكافآت */
+.challenges-stats {
+    background: linear-gradient(135deg, #e3f5f6, #ffffff);
+    border: 1px solid #d8edef;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 8px 25px rgba(5, 65, 78, 0.06);
+}
+
+/* شبكة التحديات */
+.challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* بطاقة التحدي */
+.challenge-card {
+    background: #ffffff;
+    border: 1px solid #e0ebed;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 0;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(5, 65, 78, 0.07);
+}
+
+/* عنوان التحدي */
+.challenge-card h3 {
+    color: #075b68;
+    font-size: 22px;
+    margin: 0;
+}
+
+/* وصف التحدي */
+.challenge-card p {
+    color: #52717c;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* حالة التحدي */
+.challenge-status {
+    background: #e7f6f7;
+    color: #075b68;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* زر بدء التحدي */
+.challenge-card button {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-height: 48px;
+}
+
+/* حركة البطاقة */
+.challenge-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(5, 65, 78, 0.12);
+}
+
+/* الأجهزة المتوسطة */
+@media (max-width: 1100px) {
+    .challenges-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* الجوال */
+@media (max-width: 768px) {
+    .challenges-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .challenges-section {
+        margin: 15px auto;
+    }
+}
+/* WaterWise - Home Image */
+.hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: 360px;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+@media (max-width: 768px) {
+    .hero-image img {
+        max-width: 250px;
+        height: 280px;
+    }
+}
+/* WaterWise - Final Home Image Size */
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.hero-image img {
+    width: 240px !important;
+    max-width: 100%;
+    height: 300px !important;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+    .hero-image img {
+        width: 180px !important;
+        height: 230px !important;
+    }
+}
+
+
+

@@ -1,0 +1,141 @@
+/* WaterWise shared ocean design — applied after original CSS */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--primary:#1E5A6E;--primary-dark:#0D2B45;--primary-light:#DDEFF1;--cream:#F4FAFC;--white:#fff;--text:#0D2B45;--muted:#547486;--ww-seafoam:#6BA7A0;--ww-sand:#DCC8AA;--ww-sky:#B7D4E6;--ww-shadow:0 14px 34px rgba(13,43,69,.10)}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#f5fafc 0%,#e5f1f6 54%,#d3e8f0 100%);color:var(--text);min-height:100vh}
+.sidebar{right:18px;top:20px;bottom:20px;width:235px;height:auto;border-radius:30px;padding:22px 13px;background:rgba(255,255,255,.91);backdrop-filter:blur(16px);border:1px solid #fff;color:var(--primary-dark);box-shadow:var(--ww-shadow);scrollbar-width:thin}
+.sidebar .logo{font-family:Cairo,Tahoma,sans-serif;color:var(--primary-dark);font-weight:900;font-size:24px;margin-bottom:22px;padding:14px 8px;border-bottom:1px solid #dcecf1}
+.sidebar nav{gap:5px}
+.sidebar nav a{display:block;color:#285369;padding:10px 13px;border-radius:15px;font-weight:700;font-size:13px;transition:background .2s,transform .2s,color .2s}
+.sidebar nav a:hover{background:#e0eff2;color:#0D2B45;transform:translateX(-3px)}
+.sidebar nav a.ww-active{background:linear-gradient(125deg,#1E5A6E,#0D2B45);color:white;box-shadow:0 7px 17px rgba(13,43,69,.18)}
+.main-content{margin-right:270px;padding:25px 25px 12px;max-width:1800px}
+.topbar{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border:1px solid white;border-radius:25px;padding:20px 26px;box-shadow:var(--ww-shadow);margin-bottom:25px;min-height:85px}
+.topbar h1{color:#0D2B45;font-size:clamp(20px,2vw,28px);font-weight:900}
+.topbar a{color:#1E5A6E}
+.main-content>section,.main-content>div:not(.topbar){max-width:1300px}
+.main-content section h2{color:#0D2B45}
+.hero,.dashboard-welcome,.tips-header,.tips-summary,.result-summary,.auth-card,.calculator-section,.results-section,.tips-section,.challenges-section,.dashboard-section,.reports-section,.profile-section,.notifications-section,.history-section,.cities-section{border-radius:27px}
+.hero,.dashboard-welcome,.tips-header{background:linear-gradient(120deg,#e3f3f7,#f8fcfd 65%,#d1e9f0);box-shadow:var(--ww-shadow);border:1px solid white;position:relative;overflow:hidden}
+.hero::after,.dashboard-welcome::after,.tips-header::after{content:'';position:absolute;pointer-events:none;left:-8%;right:-8%;bottom:-64px;height:110px;border-radius:48% 52% 0 0/70% 60% 0 0;background:linear-gradient(100deg,rgba(107,167,160,.36),rgba(30,90,110,.23));animation:ww-wave 8s ease-in-out infinite alternate}
+@keyframes ww-wave{from{transform:translateX(-12px) rotate(-2deg)}to{transform:translateX(15px) rotate(2deg)}}
+.feature-card,.dashboard-card,.stat-card,.challenge-card,.tip-card,.result-item,.usage-card,.chart-card,.auth-card,.results-card,.form-card,.report-card,.notification-card,.history-card,.city-card{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:var(--ww-shadow);transition:transform .25s ease,box-shadow .25s ease}
+.feature-card:hover,.dashboard-card:hover,.stat-card:hover,.challenge-card:hover,.tip-card:hover{transform:translateY(-5px);box-shadow:0 19px 38px rgba(13,43,69,.16)}
+.primary-btn,button[type=submit],#waterCalculator button{background:linear-gradient(125deg,#25758a,#0D2B45);color:#fff;border:0;border-radius:28px;padding:12px 24px;font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 9px 20px rgba(13,43,69,.16);transition:transform .2s,box-shadow .2s}
+.primary-btn:hover,button[type=submit]:hover,#waterCalculator button:hover{transform:translateY(-3px);box-shadow:0 13px 25px rgba(13,43,69,.23)}
+.secondary-btn{background:#deedf1;color:#0D2B45;border-radius:25px}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea{max-width:100%;font:inherit;border:1px solid #c7dfe6;border-radius:13px;background:#f9fdff;color:#0D2B45;padding:11px 13px;outline-color:#6BA7A0}
+input:focus,select:focus,textarea:focus{border-color:#6BA7A0;box-shadow:0 0 0 3px rgba(107,167,160,.13)}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px}th{background:#1E5A6E;color:#fff}td,th{padding:11px;border-bottom:1px solid #e1edf1}
+footer{color:#547486}
+@media(max-width:900px){.sidebar{position:relative;top:auto;right:auto;bottom:auto;width:auto;height:auto;margin:12px;border-radius:24px}.sidebar nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:5px}.sidebar nav a{font-size:12px;padding:8px 10px}.main-content{margin-right:0;padding:14px}.topbar{padding:16px}.hero{padding:25px}}
+@media(prefers-reduced-motion:reduce){.hero::after,.dashboard-welcome::after,.tips-header::after{animation:none}*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* WaterWise — ocean design system, all internal pages */
+:root{--ww-navy:#0D2B45;--ww-teal:#1E5A6E;--ww-mint:#6BA7A0;--ww-sky:#B7D4E6;--ww-sand:#DCC8AA}
+body{background:radial-gradient(circle at 85% 5%,#d5edf3 0,transparent 35%),linear-gradient(145deg,#f3fafc,#e5f2f6 60%,#d5e8ef);background-attachment:fixed}
+.sidebar{background:rgba(255,255,255,.92);box-shadow:0 18px 50px rgba(13,43,69,.13)}
+.sidebar nav a{border:1px solid transparent}.sidebar nav a:hover{border-color:#d4e9ef}
+.topbar{background:rgba(255,255,255,.76);box-shadow:0 12px 30px rgba(13,43,69,.08)}
+.ww-ocean-hero{position:relative;isolation:isolate;overflow:hidden;min-height:255px;padding:35px 42px 100px;margin:0 0 24px;border:1px solid #fff;border-radius:35px;background:linear-gradient(115deg,#e2f3f7 0%,#f8fcfd 56%,#cce7ee 100%);box-shadow:0 16px 36px rgba(13,43,69,.12)}
+.ww-ocean-hero__copy{position:relative;z-index:2;max-width:650px}.ww-ocean-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.7px;color:#528e80}.ww-ocean-hero h2{font-size:clamp(26px,3vw,42px)!important;line-height:1.5;font-weight:900;color:var(--ww-navy)!important;margin:10px 0}.ww-ocean-hero p{font-size:14px;line-height:2;font-weight:600;color:#476f80;margin:0}.ww-ocean-waves{position:absolute;inset:auto 0 0;height:130px;pointer-events:none;z-index:1}.ww-ocean-waves span{position:absolute;bottom:-75px;left:-8%;width:116%;height:140px;border-radius:48% 52% 0 0 / 70% 70% 0 0}.ww-ocean-waves span:nth-child(1){background:rgba(183,212,230,.7);bottom:-37px;transform:rotate(5deg);animation:ww-swell-a 8s ease-in-out infinite alternate}.ww-ocean-waves span:nth-child(2){background:rgba(107,167,160,.5);bottom:-58px;transform:rotate(-4deg);animation:ww-swell-b 7s ease-in-out infinite alternate}.ww-ocean-waves span:nth-child(3){background:linear-gradient(95deg,#4b98a7,#a5d3e0);bottom:-82px;transform:rotate(2deg);animation:ww-swell-a 9s ease-in-out infinite alternate}@keyframes ww-swell-a{to{transform:translateX(2%) rotate(-3deg)}}@keyframes ww-swell-b{to{transform:translateX(-2%) rotate(3deg)}}
+.main-content .calculator-card,.main-content .tips-card,.main-content .challenge-card,.main-content .report-card,.main-content .dashboard-card,.main-content .stat-card,.main-content .result-card,.main-content .auth-card,.main-content .profile-card,.main-content .notification-card,.main-content .history-card,.main-content .city-card{border-radius:28px;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 14px 34px rgba(13,43,69,.09)}
+.main-content .calculator-card{max-width:920px;margin:auto;padding:clamp(20px,3vw,40px)}
+.main-content .calculator-card h2{font-weight:900}.main-content .form-group{margin-bottom:17px}.main-content .form-group label{display:block;color:#28566a;font-weight:800;margin-bottom:7px}
+.main-content input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.main-content select,.main-content textarea{background:#f6fbfd;border:1px solid #c9e0e8;border-radius:15px;transition:border-color .2s,box-shadow .2s}
+.main-content input:focus,.main-content select:focus,.main-content textarea:focus{border-color:var(--ww-mint);box-shadow:0 0 0 4px rgba(107,167,160,.15)}
+.main-content button,.main-content .primary-btn{transition:transform .25s,box-shadow .25s}.main-content button:hover,.main-content .primary-btn:hover{transform:translateY(-2px)}
+.main-content>section:not(.ww-ocean-hero){animation:ww-rise .65s ease both}@keyframes ww-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.ww-ocean-hero{min-height:230px;padding:30px 25px 90px;border-radius:26px}}
+@media(max-width:600px){.ww-ocean-hero{padding:23px 20px 85px}.ww-ocean-hero p{font-size:12px}.ww-ocean-hero h2{font-size:27px!important}}
+@media(prefers-reduced-motion:reduce){.ww-ocean-waves span,.main-content>section:not(.ww-ocean-hero){animation:none!important}}
+/* WaterWise - تأثيرات صفحة النتائج */
+
+/* دائرة البصمة */
+.results-card .score-circle {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease !important;
+}
+
+.results-card .score-circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(30, 90, 110, 0.15);
+}
+
+/* بطاقات التفاصيل */
+.results-card,
+.result-item,
+.dashboard-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease !important;
+}
+
+.result-item:hover,
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(13, 43, 69, 0.12);
+}
+
+/* الرسم البياني */
+.water-chart .bar,
+.water-chart .chart-bar {
+    transition: transform 0.3s ease,
+                filter 0.3s ease !important;
+}
+
+.water-chart .bar:hover,
+.water-chart .chart-bar:hover {
+    filter: brightness(1.1);
+}
+
+/* الأزرار */
+.results-actions a,
+.results-actions button {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease !important;
+}
+
+.results-actions a:hover,
+.results-actions button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(13, 43, 69, 0.15);
+}
+
+/* زر تسجيل الخروج يبقى أحمر للتمييز */
+
+.ww-logout-btn {
+    background: #fff4f3 !important;
+    color: #9f3232 !important;
+    border: 1px solid #e4b2af !important;
+}
+/* تنسيق الجرس */
+.ww-notification-bell {
+    position: relative !important;
+}
+
+/* رقم الإشعارات */
+.ww-notification-badge {
+    position: absolute !important;
+    top: -8px !important;
+    right: -10px !important;
+    bottom: auto !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+
+    background: #d65a53;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ww-notification-badge[hidden] {
+    display: none !important;
+}

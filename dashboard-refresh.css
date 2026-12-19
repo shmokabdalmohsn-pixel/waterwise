@@ -1,0 +1,63 @@
+/* WaterWise Dashboard Refresh - CSS applies only to .dash-refresh */
+.dash-refresh{font-family:'Cairo',sans-serif; color:#0d2b45; max-width:1420px; margin:22px auto 48px; direction:rtl;}
+.dash-refresh *{box-sizing:border-box}
+.dash-intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.75fr);gap:22px;margin-bottom:20px}
+.dash-greeting,.dash-score-area,.dash-metric,.dash-chart-card,.dash-tip-card,.dash-badge-card{border:1px solid rgba(100,160,175,.2);box-shadow:0 12px 35px rgba(13,43,69,.07);border-radius:26px;background:#fff}
+.dash-greeting{padding:34px 38px;min-height:260px;background:linear-gradient(120deg,#eef9fc 0%,#d1eff2 100%);position:relative;overflow:hidden}
+.dash-greeting:after{content:'';position:absolute;width:230px;height:230px;border:2px solid rgba(50,135,153,.1);border-radius:50%;left:-80px;bottom:-130px;pointer-events:none}
+.dash-eyebrow,.dash-kicker{font-size:13px;color:#32878c;font-weight:800;letter-spacing:.2px}
+.dash-greeting h2{font-size:clamp(25px,2.5vw,36px);line-height:1.4;margin:10px 0 8px;font-weight:900;color:#0d2b45}
+.dash-greeting p{font-size:15px;margin:7px 0;color:#36586c}
+.dash-greeting .dash-city{color:#1b5b6b}
+.dash-action{display:inline-flex;gap:12px;align-items:center;background:linear-gradient(100deg,#1e5a6e,#0d2b45);color:#fff!important;border-radius:100px;text-decoration:none;padding:12px 23px;margin-top:18px;font-weight:800}
+.dash-score-area{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;padding:25px;background:linear-gradient(145deg,#fff,#edf8f7)}
+.dash-ring{--dash-score:0;width:175px;height:175px;border-radius:50%;background:conic-gradient(#168567 calc(var(--dash-score)*1%),#d5e9eb 0);display:grid;place-items:center;transform:none!important;animation:none!important}
+.dash-ring-inner{width:141px;height:141px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.dash-ring-inner strong{font-size:38px;font-weight:900;color:#16675b;line-height:1.2}.dash-ring-inner span{font-size:12px;color:#547083;font-weight:700}
+.dash-score-note{font-weight:800;font-size:14px;color:#167d67;margin-top:13px}
+.dash-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.dash-metric{position:relative;min-height:160px;display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px;background:linear-gradient(160deg,#fff,#f3fbfd);transition:transform .2s ease,box-shadow .2s ease}
+.dash-metric:hover,.dash-chart-card:hover,.dash-tip-card:hover,.dash-badge-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(13,43,69,.1)}
+.dash-metric>span:not(.dash-metric-icon){font-size:14px;font-weight:800;padding-inline-end:40px}.dash-metric strong{font-size:clamp(23px,2.4vw,34px);font-weight:900;color:#205f70;margin-top:12px;line-height:1.35}.dash-metric small{color:#617b88;font-size:12px}
+.dash-metric-icon{width:35px;height:35px;position:absolute;left:18px;top:18px;padding:7px;background:#e0f4f3;border-radius:12px;color:#1b7181}.dash-metric-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dash-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:19px;align-items:stretch}.dash-chart-card{min-height:385px;padding:26px 28px}.dash-card-title h3,.dash-tip-card h3,.dash-badge-card h3{font-size:20px;font-weight:900;margin:5px 0 18px;color:#0d2b45}
+.dash-chart{display:flex;align-items:stretch;justify-content:space-around;gap:12px;height:230px;padding:5px 6px 0;border-bottom:1px solid #b8d7df;background:repeating-linear-gradient(to top,transparent 0,transparent 54px,rgba(129,183,197,.18) 55px,transparent 56px)}
+.dash-bar-item{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}.dash-bar-value{font-size:12px;font-weight:700;white-space:nowrap;color:#1c5567}.dash-bar-track{width:min(80%,58px);height:173px;display:flex;align-items:flex-end}.dash-bar{width:100%;display:block;border-radius:11px 11px 2px 2px;background:linear-gradient(180deg,#61b5cc,#a4d9e5)}.dash-bar-label{font-size:12px;color:#365b69;white-space:nowrap}
+.dash-footnote{color:#66828f;font-size:11px;margin-top:16px}.dash-empty{display:grid;place-items:center;min-height:230px;color:#547185;text-align:center}.dash-empty a{color:#17677e;font-weight:800}
+.dash-side-widgets{display:grid;gap:18px;grid-template-rows:1fr 1fr}.dash-tip-card,.dash-badge-card{padding:21px 25px;background:linear-gradient(125deg,#f7fcfc,#dff4f7)}.dash-tip-card p{font-size:14px;line-height:1.9;margin:0 0 10px}.dash-tip-card a{font-size:13px;color:#14667b;font-weight:800;text-decoration:none}.dash-badge-card{background:#fff}.dash-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.dash-badge{border-radius:15px;padding:12px 5px;text-align:center;background:#f1f5f6;opacity:.55;display:flex;flex-direction:column;align-items:center;gap:3px}.dash-badge.earned{background:#e6f6ed;opacity:1}.dash-badge>span{font-size:26px;color:#299476}.dash-badge strong{font-size:11px;line-height:1.5}.dash-badge small{font-size:10px;color:#668087}
+.dash-footer-links{display:flex;flex-wrap:wrap;gap:11px;margin-top:20px}.dash-footer-links a{background:#fff;border:1px solid #d3e5e9;border-radius:100px;padding:10px 18px;text-decoration:none;color:#20596c;font-size:13px;font-weight:800;transition:background-color .2s}.dash-footer-links a:hover{background:#e2f2f6}
+@media(max-width:1100px){.dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-bottom{grid-template-columns:1fr}.dash-side-widgets{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}}
+@media(max-width:640px){.dash-intro,.dash-side-widgets{grid-template-columns:1fr}.dash-greeting,.dash-score-area{min-height:auto}.dash-greeting{padding:22px}.dash-metrics{gap:10px}.dash-metric{min-height:135px;padding:16px}.dash-chart-card{padding:18px 12px}.dash-bar-value,.dash-bar-label{font-size:10px}.dash-chart{gap:4px}.dash-ring{width:145px;height:145px}.dash-ring-inner{width:116px;height:116px}.dash-refresh{margin:12px 0 26px}}
+@media(prefers-reduced-motion:reduce){.dash-refresh *{transition:none!important}}
+/* تأثير زر احسبي بصمتك المائية */
+
+.dash-action {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease !important;
+}
+
+.dash-action:hover {
+    transform: translateY(-5px) scale(1.03) !important;
+
+    box-shadow:
+        0 15px 30px rgba(13, 43, 69, 0.25) !important;
+
+    filter: brightness(1.1) !important;
+}
+
+.dash-action:active {
+    transform: scale(0.97) !important;
+}
+/* حركة زر حساب البصمة */
+
+a.dash-action {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease !important;
+}
+
+a.dash-action:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 18px rgba(13, 43, 69, 0.15) !important;
+}

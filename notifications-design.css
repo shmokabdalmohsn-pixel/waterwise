@@ -1,0 +1,184 @@
+/* WaterWise - Notifications Design */
+
+body.ww-notifications-redesign {
+    background: linear-gradient(135deg, #eef8fa, #c8e0ed) !important;
+}
+
+/* عنوان الإشعارات */
+.ww-notifications-redesign .notifications-header {
+    background: linear-gradient(120deg, #ffffff, #d9f1f3);
+    padding: 32px;
+    border-radius: 28px;
+    margin-bottom: 28px;
+    text-align: right;
+    box-shadow: 0 10px 30px rgba(13, 43, 69, 0.08);
+}
+
+.ww-notifications-redesign .notifications-header h2 {
+    color: #0D2B45;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.ww-notifications-redesign .notifications-header p {
+    color: #1E5A6E;
+}
+
+/* بطاقات الإشعارات */
+.ww-notifications-redesign .notifications-list {
+    display: grid;
+    gap: 20px;
+}
+
+.ww-notifications-redesign .notification-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #d7eaf0;
+    border-radius: 26px;
+    box-shadow: 0 8px 25px rgba(13, 43, 69, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ww-notifications-redesign .notification-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(13, 43, 69, 0.13);
+}
+
+/* أيقونات الإشعارات */
+.ww-notifications-redesign .notification-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dceff2;
+    color: #1E5A6E;
+    border-radius: 18px;
+    font-size: 27px;
+}
+
+/* النصوص */
+.ww-notifications-redesign .notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ww-notifications-redesign .notification-content h3 {
+    color: #0D2B45;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.ww-notifications-redesign .notification-content p {
+    color: #456778;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.ww-notifications-redesign .notification-date {
+    display: block;
+    margin-top: 12px;
+    color: #7799a8;
+    font-size: 13px;
+}
+
+/* الإشعارات الجديدة */
+.ww-notifications-redesign .notification-card.unread {
+    border-right: 5px solid #6BA7A0;
+    background: #f5fcfc;
+}
+
+@media (max-width: 640px) {
+    .ww-notifications-redesign .notification-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .ww-notifications-redesign .notification-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+    }
+}
+/* أيقونة تحسّن الاستهلاك */
+.ww-notifications-redesign .notification-icon.improvement {
+    background: #e2f3e9;
+    color: #23876b;
+}
+
+/* أيقونة ارتفاع الاستهلاك */
+.ww-notifications-redesign .notification-icon.warning {
+    background: #fff0e7;
+    color: #d97757;
+}
+
+/* أيقونة حساب البصمة */
+.ww-notifications-redesign .notification-icon.calculation {
+    background: #e0f0f8;
+    color: #1e5a6e;
+}
+
+/* تأثير ناعم على الأيقونات */
+.ww-notifications-redesign .notification-icon {
+    transition: transform 0.3s ease;
+}
+
+.ww-notifications-redesign .notification-card:hover .notification-icon {
+    transform: scale(1.08);
+}
+/* أزرار تصفية الإشعارات */
+.ww-notifications-redesign .notifications-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 25px 0 30px;
+}
+
+.ww-notifications-redesign .filter-btn {
+    background: #e0eff4;
+    color: #0D2B45;
+    border: 1px solid #b7d4e6;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font: 700 16px 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.ww-notifications-redesign .filter-btn.active {
+    background: linear-gradient(120deg, #25758a, #0D2B45);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(13, 43, 69, 0.15);
+}
+
+.ww-notifications-redesign .filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+    .ww-notifications-redesign .filter-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+/* إخفاء البطاقات عند التصفية */
+.ww-notifications-redesign .notification-card[hidden] {
+    display: none !important;
+}
+/* الإشعارات القابلة للضغط */
+.ww-notifications-redesign
+.notification-card[data-id] {
+    cursor: pointer;
+}
+
+.ww-notifications-redesign
+.notification-card[data-id]:focus-visible {
+    outline: 3px solid #6BA7A0;
+    outline-offset: 3px;
+}

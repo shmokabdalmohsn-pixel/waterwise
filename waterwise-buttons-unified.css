@@ -1,0 +1,212 @@
+/* ========================================
+   WaterWise - Unified Buttons Design
+   ======================================== */
+
+/* 1. الأزرار الرئيسية في جميع الصفحات */
+
+body.ww-unified-page :is(
+    a.primary-btn,
+    button.primary-btn,
+    a.secondary-btn,
+    button.secondary-btn,
+    .profile-actions > a,
+    .results-actions > a,
+    .calculator-card button[type="submit"],
+    .calculator-section button[type="submit"]
+) {
+    background: linear-gradient(
+        120deg,
+        #25758A,
+        #0D2B45
+    ) !important;
+
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 999px !important;
+
+    min-width: 190px !important;
+    width: auto !important;
+    max-width: 100% !important;
+
+    height: 52px !important;
+    min-height: 52px !important;
+
+    padding: 0 28px !important;
+    margin: 0 !important;
+
+    font-family: "Cairo", sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 10px !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    box-sizing: border-box !important;
+
+    box-shadow:
+        0 8px 20px rgba(13, 43, 69, 0.15) !important;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease !important;
+}
+
+/* ========================================
+   2. تأثير مرور الماوس
+   ======================================== */
+
+body.ww-unified-page :is(
+    a.primary-btn,
+    button.primary-btn,
+    a.secondary-btn,
+    button.secondary-btn,
+    .profile-actions > a,
+    .results-actions > a,
+    .calculator-card button[type="submit"],
+    .calculator-section button[type="submit"]
+):hover {
+    transform: translateY(-3px) !important;
+
+    box-shadow:
+        0 12px 25px rgba(13, 43, 69, 0.22) !important;
+}
+
+/* ========================================
+   3. ترتيب أزرار الإعدادات والنتائج
+   ======================================== */
+
+body.ww-unified-page .profile-actions,
+body.ww-unified-page .results-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+
+    margin: 28px auto 16px !important;
+}
+
+/* ========================================
+   4. زر تسجيل الخروج
+   ======================================== */
+
+body.ww-unified-page .profile-actions > a.ww-logout-btn {
+    background: #fff4f3 !important;
+    color: #9f3232 !important;
+
+    border: 1px solid #e4b2af !important;
+    border-radius: 999px !important;
+}
+
+/* ========================================
+   5. حماية أزرار + و -
+   ======================================== */
+
+/* لا نطبق التصميم الكبير على أزرار
+   الزيادة والنقصان في الحاسبة */
+
+/* ========================================
+   6. تأثير الضغط
+   ======================================== */
+
+body.ww-unified-page :is(
+    a.primary-btn,
+    button.primary-btn,
+    a.secondary-btn,
+    button.secondary-btn,
+    .profile-actions > a,
+    .results-actions > a
+):active {
+    transform: scale(0.98) !important;
+}
+
+/* ========================================
+   7. تصميم الجوال
+   ======================================== */
+
+@media (max-width: 640px) {
+
+    body.ww-unified-page :is(
+        .profile-actions > a,
+        .results-actions > a
+    ) {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+}
+
+/* ========================================
+   8. مراعاة تقليل الحركة
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.ww-unified-page :is(
+        a.primary-btn,
+        button.primary-btn,
+        a.secondary-btn,
+        button.secondary-btn,
+        .profile-actions > a,
+        .results-actions > a
+    ) {
+        transition: none !important;
+    }
+
+}
+/* تأثير زر حساب البصمة المائية */
+
+main a[href*="calculator.html"].primary-btn {
+    animation: waterwiseButtonAppear 0.7s ease-out both !important;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                filter 0.3s ease !important;
+}
+
+/* عند مرور الماوس */
+
+main a[href*="calculator.html"].primary-btn:hover {
+    transform: translateY(-5px) scale(1.03) !important;
+
+    box-shadow: 0 15px 30px rgba(13, 43, 69, 0.25) !important;
+
+    filter: brightness(1.1) !important;
+}
+
+/* عند الضغط */
+
+main a[href*="calculator.html"].primary-btn:active {
+    transform: scale(0.97) !important;
+}
+
+/* تأثير الظهور */
+
+@keyframes waterwiseButtonAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main a[href*="calculator.html"].primary-btn {
+        animation: none !important;
+    }
+}
